@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU launch order for a UK brand</title>
+<style>
+:root{--bg:#f6f6f5;--card:#fff;--ink:#191919;--mut:#666;--grid:#e7e7e7;--on:#257de0;--off:#c9c9c9}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#191919;--ink:#efefef;--mut:#9c9c9c;--grid:#303030;--on:#338ced;--off:#505050}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:20px 24px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;font-weight:650}.sub{color:var(--mut);margin:0 0 14px}
+.ctl{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.ctl label{display:flex;gap:8px;align-items:center;color:var(--mut)}.ctl b{color:var(--ink);min-width:1.4em}
+input[type=number],select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--grid);border-radius:6px;padding:5px 8px}input[type=number]{width:84px}
+input[type=range]{accent-color:var(--on);width:150px}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:12px 16px;min-width:0}
+.k span{color:var(--mut);display:block;font-size:13px}.k strong{font-size:26px;font-weight:650;display:block;line-height:1.25}
+.g{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px}
+h2{font-size:15px;margin:0 0 6px;font-weight:600}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mut);text-align:right;font-size:12.5px;padding:3px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
+td{text-align:right;padding:3.5px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}
+td.bar{width:34%;text-align:left}td.bar div{display:flex;align-items:center;gap:8px}td.bar i{display:block;height:13px;border-radius:0 4px 4px 0;background:var(--off);flex:none}tr.on td.bar i{background:var(--on)}tr.on td:first-child{font-weight:600}
+tbody tr:hover{background:var(--bg)}
+button{font:inherit;font-size:13px;color:var(--on);background:none;border:0;padding:8px 0 0;cursor:pointer}
+svg{width:100%;display:block}svg text{fill:var(--mut);font-size:12px}
+.read{color:var(--ink);margin:8px 0 0}footer{color:var(--mut);font-size:12px;margin-top:12px}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--grid);border-radius:6px;padding:6px 10px;font-size:13px;display:none;box-shadow:0 2px 10px #0002}#tip b{display:block}
+@media(max-width:860px){.k{grid-template-columns:1fr 1fr}.g{grid-template-columns:minmax(0,1fr)}main{padding:16px}}
+</style></head><body><main>
+<h1 id="h"></h1><p class="sub">A first-pass launch order for a UK brand selling into the EU, ranked by how many people already buy online.</p>
+<div class="ctl">
+<label>Launch markets <input id="n" type="range" min="1" max="12" value="6"><b id="nv"></b></label>
+<label>Product price before VAT £ <input id="p" type="number" min="1" step="1" value="40"></label>
+<label>Rank by <select id="s"><option value="sh">Online shoppers</option><option value="adj">Shoppers × price level</option><option value="gr">Growth since 2021</option></select></label>
+</div>
+<section class="k"><div class="card"><span>EU online shoppers, age 16–74</span><strong id="k1"></strong></div><div class="card"><span id="k2l"></span><strong id="k2"></strong></div><div class="card"><span>Fastest growth since 2021</span><strong id="k3"></strong></div><div class="card"><span id="k4l"></span><strong id="k4"></strong></div></section>
+<section class="g"><div class="card"><h2 id="th"></h2><div class="scroll"><table><thead><tr><th>Market</th><th style="text-align:left">Online shoppers (millions)</th><th>Buy online</th><th>Since 2021</th><th>Price level<br>(EU = 100)</th><th>VAT</th><th>Shelf price</th></tr></thead><tbody id="b"></tbody></table></div><button id="all"></button></div>
+<div class="card"><h2>Share of EU online shoppers reached</h2><svg id="c" viewBox="0 0 400 290" role="img" aria-label="Cumulative share of EU online shoppers reached by number of markets launched"></svg><p class="read" id="r"></p></div></section>
+<footer>Online shoppers = share of people who bought online in the last 3 months (Eurostat isoc_ec_ib20, 2025) × population aged 16–74 (Eurostat demo_pjan, 1 Jan 2025). Price level: household consumption (Eurostat prc_ppp_ind, 2024). Standard VAT rates: community-maintained eu-vat-rates file, updated 20 May 2026. Exchange rates: European Central Bank via Frankfurter, <span id="fd"></span>. Shelf price adds standard VAT only: no duty, shipping or fees, and reduced rates may apply. Not tax advice. Built by Rayhan Ali with Claude.</footer>
+</main><div id="tip"></div>
+<script>
+const D={"m": [{"c": "AT", "n": "Austria", "pct": 65.76, "yr": "2025", "pct0": 54.16, "yr0": "2021", "pop": 6893105, "py": "2025", "pli": 112.8, "ly": "2024", "vat": 20.0, "cur": "EUR"}, {"c": "BE", "n": "Belgium", "pct": 66.65, "yr": "2025", "pct0": 66.13, "yr0": "2021", "pop": 8686363, "py": "2025", "pli": 116.5, "ly": "2024", "vat": 21.0, "cur": "EUR"}, {"c": "BG", "n": "Bulgaria", "pct": 34.75, "yr": "2025", "pct0": 19.58, "yr0": "2021", "pop": 4781382, "py": "2025", "pli": 59.7, "ly": "2024", "vat": 20.0, "cur": "EUR"}, {"c": "HR", "n": "Croatia", "pct": 51.13, "yr": "2025", "pct0": 45.71, "yr0": "2021", "pop": 2917293, "py": "2025", "pli": 76.3, "ly": "2024", "vat": 25.0, "cur": "EUR"}, {"c": "CY", "n": "Cyprus", "pct": 58.21, "yr": "2025", "pct0": 43.82, "yr0": "2021", "pop": 742479, "py": "2025", "pli": 92.8, "ly": "2024", "vat": 19.0, "cur": "EUR"}, {"c": "CZ", "n": "Czechia", "pct": 75.43, "yr": "2025", "pct0": 62.74, "yr0": "2021", "pop": 8064373, "py": "2025", "pli": 88.4, "ly": "2024", "vat": 21.0, "cur": "CZK"}, {"c": "DK", "n": "Denmark", "pct": 81.93, "yr": "2025", "pct0": 82.48, "yr0": "2021", "pop": 4367896, "py": "2025", "pli": 143.1, "ly": "2024", "vat": 25.0, "cur": "DKK"}, {"c": "EE", "n": "Estonia", "pct": 66.78, "yr": "2025", "pct0": 61.72, "yr0": "2021", "pop": 1006978, "py": "2025", "pli": 100.0, "ly": "2024", "vat": 24.0, "cur": "EUR"}, {"c": "FI", "n": "Finland", "pct": 68.08, "yr": "2025", "pct0": 61.96, "yr0": "2021", "pop": 4097796, "py": "2025", "pli": 123.5, "ly": "2024", "vat": 25.5, "cur": "EUR"}, {"c": "FR", "n": "France", "pct": 70.31, "yr": "2025", "pct0": 65.6, "yr0": "2021", "pop": 49160864, "py": "2025", "pli": 111.2, "ly": "2024", "vat": 20.0, "cur": "EUR"}, {"c": "DE", "n": "Germany", "pct": 70.41, "yr": "2025", "pct0": 69.0, "yr0": "2021", "pop": 61953361, "py": "2025", "pli": 108.6, "ly": "2024", "vat": 19.0, "cur": "EUR"}, {"c": "EL", "n": "Greece", "pct": 62.85, "yr": "2025", "pct0": 46.76, "yr0": "2021", "pop": 7698680, "py": "2025", "pli": 86.0, "ly": "2024", "vat": 24.0, "cur": "EUR"}, {"c": "HU", "n": "Hungary", "pct": 54.77, "yr": "2025", "pct0": 57.62, "yr0": "2021", "pop": 7227019, "py": "2025", "pli": 73.5, "ly": "2024", "vat": 27.0, "cur": "HUF"}, {"c": "IE", "n": "Ireland", "pct": 87.47, "yr": "2025", "pct0": 78.82, "yr0": "2021", "pop": 3976980, "py": "2025", "pli": 138.1, "ly": "2024", "vat": 23.0, "cur": "EUR"}, {"c": "IT", "n": "Italy", "pct": 43.79, "yr": "2025", "pct0": 39.78, "yr0": "2021", "pop": 43775048, "py": "2025", "pli": 97.5, "ly": "2024", "vat": 22.0, "cur": "EUR"}, {"c": "LV", "n": "Latvia", "pct": 54.32, "yr": "2025", "pct0": 50.51, "yr0": "2021", "pop": 1372743, "py": "2025", "pli": 81.8, "ly": "2024", "vat": 21.0, "cur": "EUR"}, {"c": "LT", "n": "Lithuania", "pct": 53.51, "yr": "2025", "pct0": 50.56, "yr0": "2021", "pop": 2178680, "py": "2025", "pli": 81.6, "ly": "2024", "vat": 21.0, "cur": "EUR"}, {"c": "LU", "n": "Luxembourg", "pct": 69.11, "yr": "2025", "pct0": 69.74, "yr0": "2021", "pop": 521368, "py": "2025", "pli": 132.8, "ly": "2024", "vat": 17.0, "cur": "EUR"}, {"c": "MT", "n": "Malta", "pct": 62.48, "yr": "2025", "pct0": 57.05, "yr0": "2021", "pop": 450489, "py": "2025", "pli": 91.6, "ly": "2024", "vat": 18.0, "cur": "EUR"}, {"c": "NL", "n": "Netherlands", "pct": 86.39, "yr": "2025", "pct0": 83.26, "yr0": "2021", "pop": 13383113, "py": "2025", "pli": 116.0, "ly": "2024", "vat": 21.0, "cur": "EUR"}, {"c": "PL", "n": "Poland", "pct": 56.59, "yr": "2025", "pct0": 48.3, "yr0": "2021", "pop": 27648670, "py": "2025", "pli": 72.2, "ly": "2024", "vat": 23.0, "cur": "PLN"}, {"c": "PT", "n": "Portugal", "pct": 49.59, "yr": "2025", "pct0": 40.44, "yr0": "2021", "pop": 8526257, "py": "2025", "pli": 87.0, "ly": "2024", "vat": 23.0, "cur": "EUR"}, {"c": "RO", "n": "Romania", "pct": 41.53, "yr": "2025", "pct0": 23.05, "yr0": "2021", "pop": 14307094, "py": "2025", "pli": 63.7, "ly": "2024", "vat": 21.0, "cur": "RON"}, {"c": "SK", "n": "Slovakia", "pct": 66.94, "yr": "2025", "pct0": 69.07, "yr0": "2021", "pop": 4111709, "py": "2025", "pli": 84.7, "ly": "2024", "vat": 23.0, "cur": "EUR"}, {"c": "SI", "n": "Slovenia", "pct": 53.2, "yr": "2025", "pct0": 58.84, "yr0": "2021", "pop": 1588254, "py": "2025", "pli": 90.2, "ly": "2024", "vat": 22.0, "cur": "EUR"}, {"c": "ES", "n": "Spain", "pct": 59.65, "yr": "2025", "pct0": 55.22, "yr0": "2021", "pop": 37214448, "py": "2025", "pli": 90.9, "ly": "2024", "vat": 21.0, "cur": "EUR"}, {"c": "SE", "n": "Sweden", "pct": 80.13, "yr": "2025", "pct0": 77.81, "yr0": "2021", "pop": 7531518, "py": "2025", "pli": 115.1, "ly": "2024", "vat": 25.0, "cur": "SEK"}], "fxdate": "2026-12-11", "fx": {"EUR": 1.1975, "DKK": 8.9517, "SEK": 13.5064, "PLN": 5.35, "CZK": 29.334, "HUF": 441.21, "RON": 6.4057}};let all=false;const $=i=>document.getElementById(i);
+D.m.forEach(o=>{o.sh=o.pop*o.pct/1e8;o.adj=o.sh*o.pli/100;o.gr=o.pct-o.pct0});
+const T=D.m.reduce((a,o)=>a+o.sh,0),W=['Zero','One launch','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
+const money=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:c=='EUR'?'symbol':'code'}).format(v);
+function el(t,x,c){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function svg(t,a,x){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+function draw(){
+ const n=+$('n').value,p=Math.max(0,+$('p').value||0),s=$('s').value,L=[...D.m].sort((a,b)=>b[s]-a[s]),mx=Math.max(...D.m.map(o=>o.sh));
+ let c=0;const cum=L.map(o=>c+=o.sh/T*100),got=Math.round(cum[n-1]);
+ $('nv').textContent=n;$('h').textContent=(n==1?'One launch reaches ':W[n]+' launches reach ')+got+'% of the EU’s online shoppers';
+ $('k1').textContent=T.toFixed(0)+'m';$('k2l').textContent='Reached by '+n+(n==1?' market':' markets');$('k2').textContent=(T*cum[n-1]/100).toFixed(0)+'m';
+ const f=[...D.m].sort((a,b)=>b.gr-a.gr)[0];$('k3').textContent=f.n+' +'+f.gr.toFixed(0)+' pts';
+ const V=L.slice(0,n).map(o=>o.vat),lo=Math.min(...V),hi=Math.max(...V);$('k4l').textContent='VAT range across '+(n==1?'this market':'these markets');$('k4').textContent=lo==hi?lo+'%':lo+'–'+hi+'%';
+ $('th').textContent=(all?'All 27 markets':'Top 12 markets')+', with what a £'+p+' product costs the shopper';
+ const b=$('b');b.replaceChildren();L.slice(0,all?27:12).forEach((o,i)=>{const r=el('tr',null,i<n?'on':'');r.append(el('td',o.n));
+  const t=el('td',null,'bar'),d=el('div'),q=el('i');q.style.width='calc((100% - 44px)*'+(o.sh/mx)+')';d.append(q,el('span',o.sh.toFixed(1)));t.append(d);r.append(t);
+  [o.pct.toFixed(0)+'%',(o.gr>=0?'+':'−')+Math.abs(o.gr).toFixed(0)+' pts',o.pli.toFixed(0),o.vat+'%',money(p*D.fx[o.cur]*(1+o.vat/100),o.cur)].forEach(x=>r.append(el('td',x)));b.append(r)});
+ $('all').textContent=all?'Show top 12':'Show all 27 markets';
+ const S=$('c');S.replaceChildren();const X=i=>38+i*(350/27),Y=v=>255-v*2.35;
+ [0,25,50,75,100].forEach(v=>{S.append(svg('line',{x1:38,x2:388,y1:Y(v),y2:Y(v),stroke:'var(--grid)'}),svg('text',{x:32,y:Y(v)+4,'text-anchor':'end'},v+'%'))});
+ [1,5,10,15,20,27].forEach(i=>S.append(svg('text',{x:X(i),y:272,'text-anchor':'middle'},i)));S.append(svg('text',{x:213,y:288,'text-anchor':'middle'},'Markets launched, in ranked order'));
+ S.append(svg('polyline',{points:[[0,0],...cum.map((v,i)=>[i+1,v])].map(([i,v])=>X(i)+','+Y(v)).join(' '),fill:'none',stroke:'var(--on)','stroke-width':2,'stroke-linejoin':'round'}));
+ S.append(svg('circle',{cx:X(n),cy:Y(cum[n-1]),r:5,fill:'var(--on)',stroke:'var(--card)','stroke-width':2}));const l=svg('text',{x:X(n)+10,y:Y(cum[n-1])+18,style:'fill:var(--ink);font-size:14px;font-weight:600'},got+'% with '+n);S.append(l);
+ const ch=svg('line',{y1:Y(100),y2:Y(0),stroke:'var(--mut)',visibility:'hidden'});S.append(ch);
+ const hit=svg('rect',{x:38,y:15,width:350,height:240,fill:'transparent'});S.append(hit);
+ hit.onpointermove=e=>{const R=S.getBoundingClientRect(),i=Math.min(27,Math.max(1,Math.round(((e.clientX-R.left)/R.width*400-38)/(350/27))));ch.setAttribute('x1',X(i));ch.setAttribute('x2',X(i));ch.setAttribute('visibility','visible');const t=$('tip');t.replaceChildren(el('b',cum[i-1].toFixed(1)+'%'),document.createTextNode('after '+i+': adding '+L[i-1].n));t.style.display='block';t.style.left=Math.min(innerWidth-220,e.clientX+14)+'px';t.style.top=e.clientY+14+'px'};
+ hit.onpointerleave=()=>{$('tip').style.display='none';ch.setAttribute('visibility','hidden')};
+ const nx=L[n];$('r').textContent='Market '+(n+1)+', '+nx.n+', would add '+(nx.sh/T*100).toFixed(1)+' points.';
+ $('fd').textContent=new Date(D.fxdate+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+}
+['n','p','s'].forEach(i=>$(i).oninput=draw);$('all').onclick=()=>{all=!all;draw()};draw();
+fetch('https://api.frankfurter.dev/v1/latest?base=GBP').then(r=>r.json()).then(j=>{if(j.rates&&j.rates.EUR){D.fx={...D.fx,...j.rates};D.fxdate=j.date;draw()}}).catch(()=>{});
+</script></body></html>
